@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUJITH KUMAR POTLA | Data Engineer</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0F19',
+            surface: '#111827',
+            borderSubtle: '#1F2937',
+            cyanAccent: '#38BDF8',
+            emeraldAccent: '#10B981',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F3F4F6;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Subtle dark-tech grid backdrop */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Print styling for clean Resume PDF / Print output */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      header, .no-print, #mobile-menu, main, footer {
+        display: none !important;
+      }
+      #resume-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #resume-modal-content {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-hide {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Sticky Navigation Header -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0B0F19]/85 backdrop-blur-md border-b border-[#1F2937]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-[#111827] border border-[#38BDF8]/40 flex items-center justify-center font-mono text-xs font-semibold text-[#38BDF8] group-hover:border-[#38BDF8] transition-colors">
+          SP
+        </span>
+        <span class="font-semibold tracking-tight text-white text-sm sm:text-base">
+          SUJITH KUMAR POTLA
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-gray-300">
+        <a href="#home" class="hover:text-[#38BDF8] transition-colors">Home</a>
+        <a href="#about" class="hover:text-[#38BDF8] transition-colors">About</a>
+        <a href="#skills" class="hover:text-[#38BDF8] transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-[#38BDF8] transition-colors">Experience</a>
+        <a href="#credentials" class="hover:text-[#38BDF8] transition-colors">Education</a>
+        <a href="#contact" class="hover:text-[#38BDF8] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop Resume Button + Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openResumeModal()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/30 hover:bg-[#38BDF8]/20 transition-all cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Resume
+        </button>
+
+        <button type="button" id="menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-[#1F2937] text-gray-300 hover:text-white hover:border-gray-600 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#111827] border-b border-[#1F2937] px-4 py-4 space-y-2 text-sm">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Home</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">About</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Skills</a>
+      <a href="#experience" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Experience</a>
+      <a href="#credentials" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Education</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Contact</a>
+      <button type="button" onclick="toggleMobileMenu(); openResumeModal();" class="mt-2 w-full py-2.5 rounded-lg bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-medium">
+        View / Print Resume
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / HOME SECTION -->
+    <section id="home" class="relative pt-28 pb-20 sm:pt-36 sm:pb-24 bg-grid border-b border-[#1F2937]">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-[#38BDF8]/10 via-transparent to-transparent"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#10B981] mb-3">
+            Hello, I am
+          </p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            SUJITH KUMAR POTLA
+          </h1>
+          <p class="mt-3 text-xl sm:text-2xl font-semibold text-[#38BDF8]">
+            Data Engineer
+          </p>
+
+          <p class="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed">
+            Data Engineer with 3.5+ years of experience building scalable ETL/ELT pipelines and tuning distributed Apache Spark and PySpark workloads on Azure Databricks. Experienced in Delta Lake medallion migrations, Databricks Asset Bundles (DABs), and Azure DevOps CI/CD for high-SLA production systems. Currently pursuing M.Tech in Artificial Intelligence at IIT Jodhpur.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#experience" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#38BDF8] text-[#0B0F19] font-semibold text-sm hover:bg-sky-300 transition-all shadow-lg shadow-[#38BDF8]/15">
+              View Experience
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button type="button" onclick="openResumeModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#111827] text-white font-semibold text-sm border border-[#1F2937] hover:border-[#38BDF8]/50 hover:text-[#38BDF8] transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Resume Modal
+            </button>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-transparent text-gray-300 font-medium text-sm border border-[#1F2937] hover:border-gray-500 hover:text-white transition-all">
+              Contact Me
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 sm:py-24 border-b border-[#1F2937]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Profile</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">About Me</h2>
+            <p class="mt-5 text-base text-gray-300 leading-relaxed">
+              Data Engineer with 3.5+ years of experience building scalable ETL/ELT pipelines and tuning distributed Apache Spark and PySpark workloads on Azure Databricks. Experienced in Delta Lake medallion migrations, Databricks Asset Bundles (DABs), and Azure DevOps CI/CD for high-SLA production systems. Currently pursuing M.Tech in Artificial Intelligence at IIT Jodhpur.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="button" onclick="openResumeModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/30 text-sm font-medium hover:bg-[#38BDF8]/20 transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                Download CV / Print Resume
+              </button>
+              <a href="https://www.linkedin.com/in/sujith-kumar-potla-4025b0222/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111827] text-gray-200 border border-[#1F2937] text-sm font-medium hover:border-[#38BDF8]/40 transition-all">
+                LinkedIn Profile
+              </a>
+            </div>
+          </div>
+
+          <!-- Career Stats Cards (strictly anchored to resume figures) -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-[#10B981]">3.5+</div>
+              <div class="mt-1 text-xs sm:text-sm text-gray-400">Years Experience</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-[#38BDF8]">100+</div>
+              <div class="mt-1 text-xs sm:text-sm text-gray-400">Tables &amp; Jobs Scope</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-[#10B981]">99.5%+</div>
+              <div class="mt-1 text-xs sm:text-sm text-gray-400">Production SLA</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-[#38BDF8]">20+</div>
+              <div class="mt-1 text-xs sm:text-sm text-gray-400">DABs Pipelines</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION (Exact 3 groups from PDF) -->
+    <section id="skills" class="py-20 sm:py-24 border-b border-[#1F2937]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Core Stack</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Technical Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Group 1 -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-[#38BDF8]/40 transition-all">
+            <h3 class="text-base sm:text-lg font-semibold text-white mb-4">Data Engineering &amp; Lakehouse</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">PySpark</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Delta Lake</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Databricks Asset Bundles (DABs)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">ETL/ELT Pipelines</span>
+            </div>
+          </div>
+
+          <!-- Group 2 -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-[#38BDF8]/40 transition-all">
+            <h3 class="text-base sm:text-lg font-semibold text-white mb-4">Cloud &amp; Platforms</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Azure Databricks</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Azure DevOps (CI/CD)</span>
+            </div>
+          </div>
+
+          <!-- Group 3 -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-[#38BDF8]/40 transition-all">
+            <h3 class="text-base sm:text-lg font-semibold text-white mb-4">Languages &amp; Tools</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Python</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">SQL</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Git</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Claude (Anthropic)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUALIFICATION / JOURNEY SECTION (Toggleable Experience & Education Tabs) -->
+    <section id="experience" class="py-20 sm:py-24 border-b border-[#1F2937]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Qualification &amp; Journey</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Work Experience &amp; Education</h2>
+          </div>
+
+          <!-- Toggle Tabs -->
+          <div class="inline-flex p-1 rounded-xl bg-[#111827] border border-[#1F2937] self-start sm:self-auto">
+            <button type="button" id="tab-work" onclick="switchJourneyTab('work')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#38BDF8] text-[#0B0F19] transition-all cursor-pointer">
+              Work Experience
+            </button>
+            <button type="button" id="tab-edu" onclick="switchJourneyTab('edu')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-all cursor-pointer">
+              Education
+            </button>
+          </div>
+        </div>
+
+        <!-- Work Experience Panel -->
+        <div id="panel-work" class="relative border-l border-[#1F2937] ml-3 sm:ml-4 space-y-10">
+          <!-- Infosys Limited -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#38BDF8] ring-4 ring-[#0B0F19]"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xl font-bold text-white">Data Engineer</h3>
+                  <p class="text-[#38BDF8] font-medium">Infosys Limited</p>
+                </div>
+                <div class="text-xs sm:text-sm font-mono text-gray-400 sm:text-right">
+                  <div>July 2025 - Present</div>
+                  <div>Hyderabad, India</div>
+                </div>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm sm:text-base text-gray-300 leading-relaxed">
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Spearheaded Gold Layer migration across 100+ AWS tables to Databricks, cutting analytics readiness 30%.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Built incremental Bronze/Silver/Gold ETL with automated quality checks, cutting rework 40% at 99%+ pass rate.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Managed multi-task DAG dependencies and environment parameters via Databricks Asset Bundles (DABs) and YAML configs across 20+ pipelines, cutting deployment errors by 35% and accelerating releases by 1.4x.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Orchestrated batch pipelines and CI/CD via Azure DevOps, holding 99.5%+ SLA and cutting incidents 30%.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Automated ABAC tagging across 100+ Databricks tables using Claude-assisted Python scripts, cutting governance overhead by 70% and enforcing 100% tag coverage.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Served as a core member of a lean delivery team taking the project end-to-end from client alignment through Early Life Support (ELS) across 100+ jobs, maintaining on-time milestones and cutting handoff delays by 50%.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tata Consultancy Services -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#1F2937] border-2 border-[#38BDF8] ring-4 ring-[#0B0F19]"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xl font-bold text-white">Data Engineer</h3>
+                  <p class="text-[#38BDF8] font-medium">Tata Consultancy Services</p>
+                </div>
+                <div class="text-xs sm:text-sm font-mono text-gray-400 sm:text-right">
+                  <div>June 2023 - July 2025</div>
+                  <div>Chennai, India</div>
+                </div>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm sm:text-base text-gray-300 leading-relaxed">
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Built and maintained ingestion, cleaning, and preprocessing pipelines for credit-rating analytics using Python and SQL, reducing manual preprocessing time by ~20%.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Optimized PySpark and SQL transformations in ELT pipelines using partitioning and filtering to improve job runtimes.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Collaborated with cross-functional teams to deliver data analytics feeds and resolve ad-hoc requests on schedule.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Conducted knowledge-transfer and data-management walkthrough sessions to help new team members across squads.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Standardized SQL transformation and schema-validation checks to reduce data-quality defects in reporting feeds.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Configured retry handling and batch-job monitoring to improve recovery stability during peak data loads.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Panel -->
+        <div id="panel-edu" class="hidden">
+          <div class="p-6 sm:p-8 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xl font-bold text-white">Master of Technology in Artificial Intelligence</h3>
+                <p class="text-[#38BDF8] font-medium">IIT Jodhpur</p>
+              </div>
+              <div class="text-xs sm:text-sm font-mono text-gray-400 sm:text-right">
+                <div>April 2025 - May 2027</div>
+                <div>Jodhpur, India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION, CERTIFICATIONS & HONORS/AWARDS SHOWCASE -->
+    <section id="credentials" class="py-20 sm:py-24 border-b border-[#1F2937]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Credentials</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Education, Certifications &amp; Honors &amp; Awards</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Education Card -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+              Education
+            </h3>
+            <div>
+              <p class="font-semibold text-white">Master of Technology in Artificial Intelligence</p>
+              <p class="text-sm text-[#38BDF8] mt-1">IIT Jodhpur</p>
+              <p class="text-xs font-mono text-gray-400 mt-1">April 2025 - May 2027 | Jodhpur, India</p>
+            </div>
+          </div>
+
+          <!-- Certifications Card -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+              Certifications
+            </h3>
+            <ul class="space-y-4 text-sm">
+              <li>
+                <p class="font-semibold text-white">Claude Certified Developer - Foundations (CCDV-F)</p>
+                <p class="text-xs font-mono text-[#10B981] mt-0.5">Anthropic (November 2026)</p>
+              </li>
+              <li class="border-t border-[#1F2937] pt-3">
+                <p class="font-semibold text-white">Claude Certified Associate - Foundations (CCAO-F)</p>
+                <p class="text-xs font-mono text-[#10B981] mt-0.5">Anthropic (October 2026)</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Honors & Awards Card -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+              Honors &amp; Awards
+            </h3>
+            <ul class="space-y-4 text-sm">
+              <li class="p-3.5 rounded-xl bg-[#0B0F19] border border-[#10B981]/30">
+                <p class="font-semibold text-white">Insta Award, Data &amp; Analytics (DNA) Unit</p>
+                <p class="text-xs font-mono text-[#10B981] mt-0.5">Infosys Limited (September 2026)</p>
+              </li>
+              <li class="p-3.5 rounded-xl bg-[#0B0F19] border border-[#1F2937]">
+                <p class="font-semibold text-white">Star of the Month</p>
+                <p class="text-xs font-mono text-gray-400 mt-0.5">Tata Consultancy Services (August 2024)</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Get In Touch</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Contact</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Direct Contact Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937] flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-mono text-gray-400">Email</p>
+                <a href="mailto:potlasujithkumar@gmail.com" class="text-sm font-medium text-white hover:text-[#38BDF8]">potlasujithkumar@gmail.com</a>
+              </div>
+              <button type="button" onclick="copyContact('potlasujithkumar@gmail.com', 'email-copy-status')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] border border-[#1F2937] text-[#38BDF8] hover:border-[#38BDF8] cursor-pointer">
+                Copy
+              </button>
+            </div>
+            <p id="email-copy-status" class="text-xs font-mono text-[#10B981] hidden"></p>
+
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937] flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-mono text-gray-400">Phone</p>
+                <a href="tel:+917893087543" class="text-sm font-medium text-white hover:text-[#38BDF8]">+91 7893087543</a>
+              </div>
+              <button type="button" onclick="copyContact('+91 7893087543', 'phone-copy-status')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] border border-[#1F2937] text-[#38BDF8] hover:border-[#38BDF8] cursor-pointer">
+                Copy
+              </button>
+            </div>
+            <p id="phone-copy-status" class="text-xs font-mono text-[#10B981] hidden"></p>
+
+            <a href="https://www.linkedin.com/in/sujith-kumar-potla-4025b0222/" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-[#38BDF8]/50 transition-colors">
+              <p class="text-xs font-mono text-gray-400">LinkedIn</p>
+              <p class="text-sm font-medium text-[#38BDF8] truncate mt-0.5">linkedin.com/in/sujith-kumar-potla-4025b0222/</p>
+            </a>
+          </div>
+
+          <!-- Inquiry Form (mailto + clipboard fallback) -->
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono text-gray-400 mb-1.5">Your Name</label>
+                  <input id="sender-name" type="text" required placeholder="Jane Doe" class="w-full px-4 py-2.5 rounded-xl bg-[#0B0F19] border border-[#1F2937] text-sm text-white focus:outline-none focus:border-[#38BDF8]" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-mono text-gray-400 mb-1.5">Your Email</label>
+                  <input id="sender-email" type="email" required placeholder="jane@company.com" class="w-full px-4 py-2.5 rounded-xl bg-[#0B0F19] border border-[#1F2937] text-sm text-white focus:outline-none focus:border-[#38BDF8]" />
+                </div>
+              </div>
+              <div>
+                <label for="sender-message" class="block text-xs font-mono text-gray-400 mb-1.5">Message</label>
+                <textarea id="sender-message" rows="4" required placeholder="Share role details or inquiry..." class="w-full px-4 py-2.5 rounded-xl bg-[#0B0F19] border border-[#1F2937] text-sm text-white focus:outline-none focus:border-[#38BDF8]"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#38BDF8] text-[#0B0F19] font-semibold text-sm hover:bg-sky-300 transition-colors cursor-pointer">
+                  Send via Email Client
+                </button>
+                <span id="form-status" class="text-xs font-mono text-[#10B981]"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="border-t border-[#1F2937] py-6 text-center text-xs text-gray-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>SUJITH KUMAR POTLA — Data Engineer</span>
+      <span>potlasujithkumar@gmail.com • +91 7893087543</span>
+    </div>
+  </footer>
+
+  <!-- Printable Resume Modal (Exact PDF Content) -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="resume-modal-content" class="bg-white text-gray-900 rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
+      <div class="print-hide flex items-center justify-between border-b border-gray-200 pb-4 mb-6">
+        <span class="font-semibold text-gray-900 text-sm">Resume Preview (Print / Save as PDF)</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-[#0B0F19] text-white text-xs font-medium hover:bg-gray-800 cursor-pointer">
+            Print / Save PDF
+          </button>
+          <button type="button" onclick="closeResumeModal()" class="px-3 py-2 rounded-lg border border-gray-300 text-gray-700 text-xs font-medium hover:bg-gray-100 cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs leading-relaxed text-gray-800">
+        <div class="border-b border-gray-300 pb-3">
+          <h2 class="text-xl font-bold text-gray-900">SUJITH KUMAR POTLA</h2>
+          <p class="font-semibold text-gray-700">Data Engineer</p>
+          <p class="text-gray-600 mt-1">+91 7893087543 | potlasujithkumar@gmail.com | https://www.linkedin.com/in/sujith-kumar-potla-4025b0222/</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Professional Summary</h3>
+          <p>
+            Data Engineer with 3.5+ years of experience building scalable ETL/ELT pipelines and tuning distributed Apache Spark and PySpark workloads on Azure Databricks. Experienced in Delta Lake medallion migrations, Databricks Asset Bundles (DABs), and Azure DevOps CI/CD for high-SLA production systems. Currently pursuing M.Tech in Artificial Intelligence at IIT Jodhpur.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Technical Skills</h3>
+          <ul class="space-y-0.5">
+            <li><strong>Data Engineering &amp; Lakehouse:</strong> PySpark, Delta Lake, Databricks Asset Bundles (DABs), ETL/ELT Pipelines</li>
+            <li><strong>Cloud &amp; Platforms:</strong> Azure Databricks, Azure DevOps (CI/CD)</li>
+            <li><strong>Languages &amp; Tools:</strong> Python, SQL, Git, Claude (Anthropic)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Work Experience</h3>
+          <div class="mb-3">
+            <div class="flex justify-between font-semibold text-gray-900">
+              <span>Data Engineer | Infosys Limited</span>
+              <span>July 2025 - Present | Hyderabad, India</span>
+            </div>
+            <ul class="list-disc pl-4 mt-1 space-y-0.5">
+              <li>Spearheaded Gold Layer migration across 100+ AWS tables to Databricks, cutting analytics readiness 30%.</li>
+              <li>Built incremental Bronze/Silver/Gold ETL with automated quality checks, cutting rework 40% at 99%+ pass rate.</li>
+              <li>Managed multi-task DAG dependencies and environment parameters via Databricks Asset Bundles (DABs) and YAML configs across 20+ pipelines, cutting deployment errors by 35% and accelerating releases by 1.4x.</li>
+              <li>Orchestrated batch pipelines and CI/CD via Azure DevOps, holding 99.5%+ SLA and cutting incidents 30%.</li>
+              <li>Automated ABAC tagging across 100+ Databricks tables using Claude-assisted Python scripts, cutting governance overhead by 70% and enforcing 100% tag coverage.</li>
+              <li>Served as a core member of a lean delivery team taking the project end-to-end from client alignment through Early Life Support (ELS) across 100+ jobs, maintaining on-time milestones and cutting handoff delays by 50%.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold text-gray-900">
+              <span>Data Engineer | Tata Consultancy Services</span>
+              <span>June 2023 - July 2025 | Chennai, India</span>
+            </div>
+            <ul class="list-disc pl-4 mt-1 space-y-0.5">
+              <li>Built and maintained ingestion, cleaning, and preprocessing pipelines for credit-rating analytics using Python and SQL, reducing manual preprocessing time by ~20%.</li>
+              <li>Optimized PySpark and SQL transformations in ELT pipelines using partitioning and filtering to improve job runtimes.</li>
+              <li>Collaborated with cross-functional teams to deliver data analytics feeds and resolve ad-hoc requests on schedule.</li>
+              <li>Conducted knowledge-transfer and data-management walkthrough sessions to help new team members across squads.</li>
+              <li>Standardized SQL transformation and schema-validation checks to reduce data-quality defects in reporting feeds.</li>
+              <li>Configured retry handling and batch-job monitoring to improve recovery stability during peak data loads.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Education</h3>
+          <p>Master of Technology in Artificial Intelligence | IIT Jodhpur - April 2025 - May 2027 | Jodhpur, India</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Certifications</h3>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li>Claude Certified Developer - Foundations (CCDV-F) | Anthropic (November 2026)</li>
+            <li>Claude Certified Associate - Foundations (CCAO-F) | Anthropic (October 2026)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Honors &amp; Awards</h3>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li>Insta Award, Data &amp; Analytics (DNA) Unit | Infosys Limited (September 2026)</li>
+            <li>Star of the Month | Tata Consultancy Services (August 2024)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function switchJourneyTab(tab) {
+      const workTab = document.getElementById('tab-work');
+      const eduTab = document.getElementById('tab-edu');
+      const workPanel = document.getElementById('panel-work');
+      const eduPanel = document.getElementById('panel-edu');
+
+      if (tab === 'work') {
+        workTab.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#38BDF8] text-[#0B0F19] transition-all cursor-pointer';
+        eduTab.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-all cursor-pointer';
+        workPanel.classList.remove('hidden');
+        eduPanel.classList.add('hidden');
+      } else {
+        eduTab.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#38BDF8] text-[#0B0F19] transition-all cursor-pointer';
+        workTab.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-all cursor-pointer';
+        eduPanel.classList.remove('hidden');
+        workPanel.classList.add('hidden');
+      }
+    }
+
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('resume-modal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeResumeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('resume-modal');
+        if (!modal.classList.contains('hidden')) {
+          closeResumeModal();
+        }
+      }
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // Fall back to execCommand below
+        }
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        return document.execCommand('copy');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    async function copyContact(value, statusId) {
+      const el = document.getElementById(statusId);
+      try {
+        await copyText(value);
+        el.textContent = 'Copied: ' + value;
+        el.classList.remove('hidden');
+      } catch (err) {
+        el.textContent = 'Copy failed — use the link directly.';
+        el.classList.remove('hidden');
+      }
+    }
+
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+
+      const subject = encodeURIComponent('Portfolio Inquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      const mailtoUrl = 'mailto:potlasujithkumar@gmail.com?subject=' + subject + '&body=' + body;
+
+      try {
+        await copyText('To: potlasujithkumar@gmail.com\nFrom: ' + name + ' <' + email + '>\n\n' + message);
+        window.location.href = mailtoUrl;
+        document.getElementById('form-status').textContent = 'Opened email client (message also copied to clipboard).';
+      } catch (err) {
+        document.getElementById('form-status').textContent = 'Message copied to clipboard; email potlasujithkumar@gmail.com.';
+      }
+    }
+  </script>
+</body>
+</html>
