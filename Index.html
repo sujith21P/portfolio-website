@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUJITH KUMAR POTLA | Data Engineer</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0F19',
+            surface: '#111827',
+            borderSubtle: '#1F2937',
+            cyanAccent: '#38BDF8',
+            emeraldAccent: '#10B981',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F3F4F6;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Subtle dark-tech grid backdrop */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Print styling for clean Resume PDF / Print output */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      header, .no-print, #mobile-menu, main, footer {
+        display: none !important;
+      }
+      #resume-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #resume-modal-content {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-hide {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Sticky Navigation Header -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0B0F19]/85 backdrop-blur-md border-b border-[#1F2937]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-[#111827] border border-[#38BDF8]/40 flex items-center justify-center font-mono text-xs font-semibold text-[#38BDF8] group-hover:border-[#38BDF8] transition-colors">
+          SP
+        </span>
+        <span class="font-semibold tracking-tight text-white text-sm sm:text-base">
+          SUJITH KUMAR POTLA
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-gray-300">
+        <a href="#home" class="hover:text-[#38BDF8] transition-colors">Home</a>
+        <a href="#about" class="hover:text-[#38BDF8] transition-colors">About</a>
+        <a href="#skills" class="hover:text-[#38BDF8] transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-[#38BDF8] transition-colors">Experience</a>
+        <a href="#credentials" class="hover:text-[#38BDF8] transition-colors">Education</a>
+        <a href="#contact" class="hover:text-[#38BDF8] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop Resume Button + Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openResumeModal()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/30 hover:bg-[#38BDF8]/20 transition-all cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Resume
+        </button>
+
+        <button type="button" id="menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-[#1F2937] text-gray-300 hover:text-white hover:border-gray-600 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#111827] border-b border-[#1F2937] px-4 py-4 space-y-2 text-sm">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Home</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">About</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Skills</a>
+      <a href="#experience" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Experience</a>
+      <a href="#credentials" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Education</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-gray-300 hover:text-[#38BDF8]">Contact</a>
+      <button type="button" onclick="toggleMobileMenu(); openResumeModal();" class="mt-2 w-full py-2.5 rounded-lg bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-medium">
+        View / Print Resume
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / HOME SECTION -->
+    <section id="home" class="relative pt-28 pb-20 sm:pt-36 sm:pb-24 bg-grid border-b border-[#1F2937]">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-[#38BDF8]/10 via-transparent to-transparent"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-10 lg:gap-12">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#10B981] mb-3">
+            Hello, I am
+          </p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            SUJITH KUMAR POTLA
+          </h1>
+          <p class="mt-3 text-xl sm:text-2xl font-semibold text-[#38BDF8]">
+            Data Engineer
+          </p>
+
+          <p class="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed">
+            Data Engineer with 3.5+ years of experience building scalable ETL/ELT pipelines and tuning distributed Apache Spark and PySpark workloads on Azure Databricks. Experienced in Delta Lake medallion migrations, Databricks Asset Bundles (DABs), and Azure DevOps CI/CD for high-SLA production systems. Currently pursuing M.Tech in Artificial Intelligence at IIT Jodhpur.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#experience" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#38BDF8] text-[#0B0F19] font-semibold text-sm hover:bg-sky-300 transition-all shadow-lg shadow-[#38BDF8]/15">
+              View Experience
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button type="button" onclick="openResumeModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#111827] text-white font-semibold text-sm border border-[#1F2937] hover:border-[#38BDF8]/50 hover:text-[#38BDF8] transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Resume Modal
+            </button>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-transparent text-gray-300 font-medium text-sm border border-[#1F2937] hover:border-gray-500 hover:text-white transition-all">
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Photo -->
+        <div class="flex justify-center lg:justify-end shrink-0">
+          <div class="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-2xl p-1 bg-gradient-to-br from-[#38BDF8]/60 via-[#1F2937] to-[#10B981]/50 shadow-2xl shadow-[#38BDF8]/10">
+            <img src="data:image/jpeg;base64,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" alt="Sujith Kumar Potla" class="w-full h-full object-cover object-top rounded-xl bg-[#111827]" />
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 sm:py-24 border-b border-[#1F2937]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Profile</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">About Me</h2>
+            <p class="mt-5 text-base text-gray-300 leading-relaxed">
+              Data Engineer with 3.5+ years of experience building scalable ETL/ELT pipelines and tuning distributed Apache Spark and PySpark workloads on Azure Databricks. Experienced in Delta Lake medallion migrations, Databricks Asset Bundles (DABs), and Azure DevOps CI/CD for high-SLA production systems. Currently pursuing M.Tech in Artificial Intelligence at IIT Jodhpur.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="button" onclick="openResumeModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/30 text-sm font-medium hover:bg-[#38BDF8]/20 transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                Download CV / Print Resume
+              </button>
+              <a href="https://www.linkedin.com/in/sujith-kumar-potla-4025b0222/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111827] text-gray-200 border border-[#1F2937] text-sm font-medium hover:border-[#38BDF8]/40 transition-all">
+                LinkedIn Profile
+              </a>
+            </div>
+          </div>
+
+          <!-- Career Stats Cards (strictly anchored to resume figures) -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-[#10B981]">3.5+</div>
+              <div class="mt-1 text-xs sm:text-sm text-gray-400">Years Experience</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-[#38BDF8]">100+</div>
+              <div class="mt-1 text-xs sm:text-sm text-gray-400">Tables &amp; Jobs Scope</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-[#10B981]">99.5%+</div>
+              <div class="mt-1 text-xs sm:text-sm text-gray-400">Production SLA</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-[#38BDF8]">20+</div>
+              <div class="mt-1 text-xs sm:text-sm text-gray-400">DABs Pipelines</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION (Exact 3 groups from PDF) -->
+    <section id="skills" class="py-20 sm:py-24 border-b border-[#1F2937]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Core Stack</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Technical Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Group 1 -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-[#38BDF8]/40 transition-all">
+            <h3 class="text-base sm:text-lg font-semibold text-white mb-4">Data Engineering &amp; Lakehouse</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">PySpark</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Delta Lake</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Databricks Asset Bundles (DABs)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">ETL/ELT Pipelines</span>
+            </div>
+          </div>
+
+          <!-- Group 2 -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-[#38BDF8]/40 transition-all">
+            <h3 class="text-base sm:text-lg font-semibold text-white mb-4">Cloud &amp; Platforms</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Azure Databricks</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Azure DevOps (CI/CD)</span>
+            </div>
+          </div>
+
+          <!-- Group 3 -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-[#38BDF8]/40 transition-all">
+            <h3 class="text-base sm:text-lg font-semibold text-white mb-4">Languages &amp; Tools</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Python</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">SQL</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Git</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] text-gray-200 border border-[#1F2937]">Claude (Anthropic)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUALIFICATION / JOURNEY SECTION (Toggleable Experience & Education Tabs) -->
+    <section id="experience" class="py-20 sm:py-24 border-b border-[#1F2937]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Qualification &amp; Journey</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Work Experience &amp; Education</h2>
+          </div>
+
+          <!-- Toggle Tabs -->
+          <div class="inline-flex p-1 rounded-xl bg-[#111827] border border-[#1F2937] self-start sm:self-auto">
+            <button type="button" id="tab-work" onclick="switchJourneyTab('work')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#38BDF8] text-[#0B0F19] transition-all cursor-pointer">
+              Work Experience
+            </button>
+            <button type="button" id="tab-edu" onclick="switchJourneyTab('edu')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-all cursor-pointer">
+              Education
+            </button>
+          </div>
+        </div>
+
+        <!-- Work Experience Panel -->
+        <div id="panel-work" class="relative border-l border-[#1F2937] ml-3 sm:ml-4 space-y-10">
+          <!-- Infosys Limited -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#38BDF8] ring-4 ring-[#0B0F19]"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xl font-bold text-white">Data Engineer</h3>
+                  <p class="text-[#38BDF8] font-medium">Infosys Limited</p>
+                </div>
+                <div class="text-xs sm:text-sm font-mono text-gray-400 sm:text-right">
+                  <div>July 2025 - Present</div>
+                  <div>Hyderabad, India</div>
+                </div>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm sm:text-base text-gray-300 leading-relaxed">
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Spearheaded Gold Layer migration across 100+ AWS tables to Databricks, cutting analytics readiness 30%.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Built incremental Bronze/Silver/Gold ETL with automated quality checks, cutting rework 40% at 99%+ pass rate.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Managed multi-task DAG dependencies and environment parameters via Databricks Asset Bundles (DABs) and YAML configs across 20+ pipelines, cutting deployment errors by 35% and accelerating releases by 1.4x.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Orchestrated batch pipelines and CI/CD via Azure DevOps, holding 99.5%+ SLA and cutting incidents 30%.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Automated ABAC tagging across 100+ Databricks tables using Claude-assisted Python scripts, cutting governance overhead by 70% and enforcing 100% tag coverage.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Served as a core member of a lean delivery team taking the project end-to-end from client alignment through Early Life Support (ELS) across 100+ jobs, maintaining on-time milestones and cutting handoff delays by 50%.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tata Consultancy Services -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#1F2937] border-2 border-[#38BDF8] ring-4 ring-[#0B0F19]"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-[#111827] border border-[#1F2937]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xl font-bold text-white">Data Engineer</h3>
+                  <p class="text-[#38BDF8] font-medium">Tata Consultancy Services</p>
+                </div>
+                <div class="text-xs sm:text-sm font-mono text-gray-400 sm:text-right">
+                  <div>June 2023 - July 2025</div>
+                  <div>Chennai, India</div>
+                </div>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm sm:text-base text-gray-300 leading-relaxed">
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Built and maintained ingestion, cleaning, and preprocessing pipelines for credit-rating analytics using Python and SQL, reducing manual preprocessing time by ~20%.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Optimized PySpark and SQL transformations in ELT pipelines using partitioning and filtering to improve job runtimes.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Collaborated with cross-functional teams to deliver data analytics feeds and resolve ad-hoc requests on schedule.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Conducted knowledge-transfer and data-management walkthrough sessions to help new team members across squads.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Standardized SQL transformation and schema-validation checks to reduce data-quality defects in reporting feeds.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="text-[#38BDF8] mt-1.5 text-xs">▸</span>
+                  <span>Configured retry handling and batch-job monitoring to improve recovery stability during peak data loads.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Panel -->
+        <div id="panel-edu" class="hidden">
+          <div class="p-6 sm:p-8 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xl font-bold text-white">Master of Technology in Artificial Intelligence</h3>
+                <p class="text-[#38BDF8] font-medium">IIT Jodhpur</p>
+              </div>
+              <div class="text-xs sm:text-sm font-mono text-gray-400 sm:text-right">
+                <div>April 2025 - May 2027</div>
+                <div>Jodhpur, India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION, CERTIFICATIONS & HONORS/AWARDS SHOWCASE -->
+    <section id="credentials" class="py-20 sm:py-24 border-b border-[#1F2937]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Credentials</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Education, Certifications &amp; Honors &amp; Awards</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Education Card -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+              Education
+            </h3>
+            <div>
+              <p class="font-semibold text-white">Master of Technology in Artificial Intelligence</p>
+              <p class="text-sm text-[#38BDF8] mt-1">IIT Jodhpur</p>
+              <p class="text-xs font-mono text-gray-400 mt-1">April 2025 - May 2027 | Jodhpur, India</p>
+            </div>
+          </div>
+
+          <!-- Certifications Card -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+              Certifications
+            </h3>
+            <ul class="space-y-4 text-sm">
+              <li>
+                <p class="font-semibold text-white">Claude Certified Developer - Foundations (CCDV-F)</p>
+                <p class="text-xs font-mono text-[#10B981] mt-0.5">Anthropic (November 2026)</p>
+              </li>
+              <li class="border-t border-[#1F2937] pt-3">
+                <p class="font-semibold text-white">Claude Certified Associate - Foundations (CCAO-F)</p>
+                <p class="text-xs font-mono text-[#10B981] mt-0.5">Anthropic (October 2026)</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Honors & Awards Card -->
+          <div class="p-6 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+              Honors &amp; Awards
+            </h3>
+            <ul class="space-y-4 text-sm">
+              <li class="p-3.5 rounded-xl bg-[#0B0F19] border border-[#10B981]/30">
+                <p class="font-semibold text-white">Insta Award, Data &amp; Analytics (DNA) Unit</p>
+                <p class="text-xs font-mono text-[#10B981] mt-0.5">Infosys Limited (September 2026)</p>
+              </li>
+              <li class="p-3.5 rounded-xl bg-[#0B0F19] border border-[#1F2937]">
+                <p class="font-semibold text-white">Star of the Month</p>
+                <p class="text-xs font-mono text-gray-400 mt-0.5">Tata Consultancy Services (August 2024)</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">Get In Touch</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Contact</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Direct Contact Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937] flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-mono text-gray-400">Email</p>
+                <a href="mailto:potlasujithkumar@gmail.com" class="text-sm font-medium text-white hover:text-[#38BDF8]">potlasujithkumar@gmail.com</a>
+              </div>
+              <button type="button" onclick="copyContact('potlasujithkumar@gmail.com', 'email-copy-status')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] border border-[#1F2937] text-[#38BDF8] hover:border-[#38BDF8] cursor-pointer">
+                Copy
+              </button>
+            </div>
+            <p id="email-copy-status" class="text-xs font-mono text-[#10B981] hidden"></p>
+
+            <div class="p-5 rounded-2xl bg-[#111827] border border-[#1F2937] flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-mono text-gray-400">Phone</p>
+                <a href="tel:+917893087543" class="text-sm font-medium text-white hover:text-[#38BDF8]">+91 7893087543</a>
+              </div>
+              <button type="button" onclick="copyContact('+91 7893087543', 'phone-copy-status')" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F19] border border-[#1F2937] text-[#38BDF8] hover:border-[#38BDF8] cursor-pointer">
+                Copy
+              </button>
+            </div>
+            <p id="phone-copy-status" class="text-xs font-mono text-[#10B981] hidden"></p>
+
+            <a href="https://www.linkedin.com/in/sujith-kumar-potla-4025b0222/" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-2xl bg-[#111827] border border-[#1F2937] hover:border-[#38BDF8]/50 transition-colors">
+              <p class="text-xs font-mono text-gray-400">LinkedIn</p>
+              <p class="text-sm font-medium text-[#38BDF8] truncate mt-0.5">linkedin.com/in/sujith-kumar-potla-4025b0222/</p>
+            </a>
+          </div>
+
+          <!-- Inquiry Form (mailto + clipboard fallback) -->
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#111827] border border-[#1F2937]">
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono text-gray-400 mb-1.5">Your Name</label>
+                  <input id="sender-name" type="text" required placeholder="Jane Doe" class="w-full px-4 py-2.5 rounded-xl bg-[#0B0F19] border border-[#1F2937] text-sm text-white focus:outline-none focus:border-[#38BDF8]" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-mono text-gray-400 mb-1.5">Your Email</label>
+                  <input id="sender-email" type="email" required placeholder="jane@company.com" class="w-full px-4 py-2.5 rounded-xl bg-[#0B0F19] border border-[#1F2937] text-sm text-white focus:outline-none focus:border-[#38BDF8]" />
+                </div>
+              </div>
+              <div>
+                <label for="sender-message" class="block text-xs font-mono text-gray-400 mb-1.5">Message</label>
+                <textarea id="sender-message" rows="4" required placeholder="Share role details or inquiry..." class="w-full px-4 py-2.5 rounded-xl bg-[#0B0F19] border border-[#1F2937] text-sm text-white focus:outline-none focus:border-[#38BDF8]"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#38BDF8] text-[#0B0F19] font-semibold text-sm hover:bg-sky-300 transition-colors cursor-pointer">
+                  Send via Email Client
+                </button>
+                <span id="form-status" class="text-xs font-mono text-[#10B981]"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="border-t border-[#1F2937] py-6 text-center text-xs text-gray-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>SUJITH KUMAR POTLA — Data Engineer</span>
+      <span>potlasujithkumar@gmail.com • +91 7893087543</span>
+    </div>
+  </footer>
+
+  <!-- Printable Resume Modal (Exact PDF Content) -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="resume-modal-content" class="bg-white text-gray-900 rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
+      <div class="print-hide flex items-center justify-between border-b border-gray-200 pb-4 mb-6">
+        <span class="font-semibold text-gray-900 text-sm">Resume Preview (Print / Save as PDF)</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-[#0B0F19] text-white text-xs font-medium hover:bg-gray-800 cursor-pointer">
+            Print / Save PDF
+          </button>
+          <button type="button" onclick="closeResumeModal()" class="px-3 py-2 rounded-lg border border-gray-300 text-gray-700 text-xs font-medium hover:bg-gray-100 cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs leading-relaxed text-gray-800">
+        <div class="border-b border-gray-300 pb-3">
+          <h2 class="text-xl font-bold text-gray-900">SUJITH KUMAR POTLA</h2>
+          <p class="font-semibold text-gray-700">Data Engineer</p>
+          <p class="text-gray-600 mt-1">+91 7893087543 | potlasujithkumar@gmail.com | https://www.linkedin.com/in/sujith-kumar-potla-4025b0222/</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Professional Summary</h3>
+          <p>
+            Data Engineer with 3.5+ years of experience building scalable ETL/ELT pipelines and tuning distributed Apache Spark and PySpark workloads on Azure Databricks. Experienced in Delta Lake medallion migrations, Databricks Asset Bundles (DABs), and Azure DevOps CI/CD for high-SLA production systems. Currently pursuing M.Tech in Artificial Intelligence at IIT Jodhpur.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Technical Skills</h3>
+          <ul class="space-y-0.5">
+            <li><strong>Data Engineering &amp; Lakehouse:</strong> PySpark, Delta Lake, Databricks Asset Bundles (DABs), ETL/ELT Pipelines</li>
+            <li><strong>Cloud &amp; Platforms:</strong> Azure Databricks, Azure DevOps (CI/CD)</li>
+            <li><strong>Languages &amp; Tools:</strong> Python, SQL, Git, Claude (Anthropic)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Work Experience</h3>
+          <div class="mb-3">
+            <div class="flex justify-between font-semibold text-gray-900">
+              <span>Data Engineer | Infosys Limited</span>
+              <span>July 2025 - Present | Hyderabad, India</span>
+            </div>
+            <ul class="list-disc pl-4 mt-1 space-y-0.5">
+              <li>Spearheaded Gold Layer migration across 100+ AWS tables to Databricks, cutting analytics readiness 30%.</li>
+              <li>Built incremental Bronze/Silver/Gold ETL with automated quality checks, cutting rework 40% at 99%+ pass rate.</li>
+              <li>Managed multi-task DAG dependencies and environment parameters via Databricks Asset Bundles (DABs) and YAML configs across 20+ pipelines, cutting deployment errors by 35% and accelerating releases by 1.4x.</li>
+              <li>Orchestrated batch pipelines and CI/CD via Azure DevOps, holding 99.5%+ SLA and cutting incidents 30%.</li>
+              <li>Automated ABAC tagging across 100+ Databricks tables using Claude-assisted Python scripts, cutting governance overhead by 70% and enforcing 100% tag coverage.</li>
+              <li>Served as a core member of a lean delivery team taking the project end-to-end from client alignment through Early Life Support (ELS) across 100+ jobs, maintaining on-time milestones and cutting handoff delays by 50%.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold text-gray-900">
+              <span>Data Engineer | Tata Consultancy Services</span>
+              <span>June 2023 - July 2025 | Chennai, India</span>
+            </div>
+            <ul class="list-disc pl-4 mt-1 space-y-0.5">
+              <li>Built and maintained ingestion, cleaning, and preprocessing pipelines for credit-rating analytics using Python and SQL, reducing manual preprocessing time by ~20%.</li>
+              <li>Optimized PySpark and SQL transformations in ELT pipelines using partitioning and filtering to improve job runtimes.</li>
+              <li>Collaborated with cross-functional teams to deliver data analytics feeds and resolve ad-hoc requests on schedule.</li>
+              <li>Conducted knowledge-transfer and data-management walkthrough sessions to help new team members across squads.</li>
+              <li>Standardized SQL transformation and schema-validation checks to reduce data-quality defects in reporting feeds.</li>
+              <li>Configured retry handling and batch-job monitoring to improve recovery stability during peak data loads.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Education</h3>
+          <p>Master of Technology in Artificial Intelligence | IIT Jodhpur - April 2025 - May 2027 | Jodhpur, India</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Certifications</h3>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li>Claude Certified Developer - Foundations (CCDV-F) | Anthropic (November 2026)</li>
+            <li>Claude Certified Associate - Foundations (CCAO-F) | Anthropic (October 2026)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-gray-900 mb-1">Honors &amp; Awards</h3>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li>Insta Award, Data &amp; Analytics (DNA) Unit | Infosys Limited (September 2026)</li>
+            <li>Star of the Month | Tata Consultancy Services (August 2024)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function switchJourneyTab(tab) {
+      const workTab = document.getElementById('tab-work');
+      const eduTab = document.getElementById('tab-edu');
+      const workPanel = document.getElementById('panel-work');
+      const eduPanel = document.getElementById('panel-edu');
+
+      if (tab === 'work') {
+        workTab.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#38BDF8] text-[#0B0F19] transition-all cursor-pointer';
+        eduTab.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-all cursor-pointer';
+        workPanel.classList.remove('hidden');
+        eduPanel.classList.add('hidden');
+      } else {
+        eduTab.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#38BDF8] text-[#0B0F19] transition-all cursor-pointer';
+        workTab.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-all cursor-pointer';
+        eduPanel.classList.remove('hidden');
+        workPanel.classList.add('hidden');
+      }
+    }
+
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('resume-modal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeResumeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('resume-modal');
+        if (!modal.classList.contains('hidden')) {
+          closeResumeModal();
+        }
+      }
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // Fall back to execCommand below
+        }
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        return document.execCommand('copy');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    async function copyContact(value, statusId) {
+      const el = document.getElementById(statusId);
+      try {
+        await copyText(value);
+        el.textContent = 'Copied: ' + value;
+        el.classList.remove('hidden');
+      } catch (err) {
+        el.textContent = 'Copy failed — use the link directly.';
+        el.classList.remove('hidden');
+      }
+    }
+
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+
+      const subject = encodeURIComponent('Portfolio Inquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      const mailtoUrl = 'mailto:potlasujithkumar@gmail.com?subject=' + subject + '&body=' + body;
+
+      try {
+        await copyText('To: potlasujithkumar@gmail.com\nFrom: ' + name + ' <' + email + '>\n\n' + message);
+        window.location.href = mailtoUrl;
+        document.getElementById('form-status').textContent = 'Opened email client (message also copied to clipboard).';
+      } catch (err) {
+        document.getElementById('form-status').textContent = 'Message copied to clipboard; email potlasujithkumar@gmail.com.';
+      }
+    }
+  </script>
+</body>
+</html>
